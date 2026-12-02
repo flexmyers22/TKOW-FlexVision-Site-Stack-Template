@@ -111,7 +111,7 @@ The two editions that were typed into the page before this change (the field yie
 
 ## Email to profile addresses
 
-Published editions can be emailed from the admin Newsletter module. The audience is the profile entries already stored for sign-in. The page shows counts only: rows, eligible, unsubscribed, invalid, and duplicates. It does not list addresses.
+Published editions can be emailed from the admin Newsletter module. The audience is the profile entries already stored for sign-in. Documentation domains (`example.com`, `example.org`, `example.net`, and `.test` / `.invalid` / `.localhost`) are counted as invalid and are not emailed, because Resend rejects them and fails the whole batch. The page shows counts only: rows, eligible, unsubscribed, invalid, and duplicates. It does not list addresses.
 
 The newsletter page is `https://www.flexvision.pro/newsletter`. Its layout is a banner, the issue title and teaser, up to three story highlights, a **View More Newsletter** link to the log, and a footer. Social links are not configured. The AI chatbot line stays “planned” until a destination is approved. A mailing address is not recorded on the site.
 

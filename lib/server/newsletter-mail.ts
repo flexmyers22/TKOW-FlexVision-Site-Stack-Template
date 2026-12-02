@@ -174,6 +174,10 @@ export async function newsletterAudience(): Promise<AudienceCounts> {
       invalid += 1
       continue
     }
+    if (!isDeliverableNewsletterEmail(email)) {
+      invalid += 1
+      continue
+    }
     if (seen.has(email)) {
       duplicates += 1
       continue
@@ -206,11 +210,21 @@ async function eligibleAddresses() {
     } catch {
       continue
     }
+    if (!isDeliverableNewsletterEmail(email)) continue
     if (seen.has(email) || suppressed.has(emailHash(email))) continue
     seen.add(email)
     emails.push(email)
   }
   return emails
+}
+
+/** Resend rejects documentation domains such as example.com and fails the whole batch. */
+function isDeliverableNewsletterEmail(email: string) {
+  const domain = email.split('@')[1] ?? ''
+  if (!domain) return false
+  if (domain === 'example.com' || domain === 'example.org' || domain === 'example.net') return false
+  if (domain.endsWith('.example') || domain.endsWith('.test') || domain.endsWith('.invalid') || domain.endsWith('.localhost')) return false
+  return true
 }
 
 export function defaultSubject(edition: NewsletterEdition) {
@@ -497,7 +511,14 @@ async function postResend(messages: ReturnType<typeof messageBody>[], idempotenc
   })
   if (!response.ok) {
     const detail = (await response.text()).replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
-    throw new Error(`Resend returned ${response.status}: ${detail.slice(0, 180)}`)
+    const clipped = detail.slice(0, 180)
+    if (/example\.com/i.test(detail)) {
+      throw new Error('Resend rejected a recipient domain such as example.com. Remove documentation addresses from profile entries, then send again.')
+    }
+    if (/only send testing emails to your own email address/i.test(detail) || /verify a domain/i.test(detail)) {
+      throw new Error('Resend will not deliver to these recipients until flexvision.pro is verified on the Resend domain page, or send a test to the admin inbox first.')
+    }
+    throw new Error(`Resend returned ${response.status}: ${clipped}`)
   }
 }
 

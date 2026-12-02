@@ -699,9 +699,12 @@
       const batch = mailState && mailState.batches ? mailState.batches[edition.id] : null
       const test = mailState && mailState.tests ? mailState.tests[edition.id] : null
       const status = batch
-        ? 'Email ' + batch.status + '. ' + batch.accepted + ' accepted of ' + batch.eligible + ' eligible. Resend acceptance is recorded here; this screen has no delivery receipt.'
+        ? 'Email ' + batch.status + '. ' + batch.accepted + ' accepted of ' + batch.eligible + ' eligible.' + (batch.failure_reason ? ' ' + batch.failure_reason : ' Resend acceptance is recorded here; this screen has no delivery receipt.')
         : 'No profile-address send yet.'
-      box.append(editionText('p', '', status + (test ? ' Last test: ' + test.result + '.' : '') + ' Push skipped.'))
+      const testLine = test
+        ? ' Last test: ' + test.result + (test.failure_reason ? ' (' + test.failure_reason + ')' : '') + '.'
+        : ''
+      box.append(editionText('p', '', status + testLine + ' Push skipped.'))
       const subjectLabel = editionText('label', '', 'Email subject')
       const subject = document.createElement('input')
       subject.maxLength = 180
