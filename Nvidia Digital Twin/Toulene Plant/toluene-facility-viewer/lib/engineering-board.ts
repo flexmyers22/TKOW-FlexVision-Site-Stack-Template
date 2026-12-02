@@ -1,0 +1,15 @@
+export const ENGINEERING_BOARD = {
+  id: "BOARD",
+  title: "Engineering tracker board",
+  trackerFile: "FlexVision_Toluene_Plant_Engineering_Integration_Tracker_RevA.md",
+  trackerFolder: "Toluene Plant Engineering Tracker",
+  fieldToFlowFolder: "From Field to Flow Post RevA",
+  fieldToFlowDeck: "FlexVision_From_Field_to_Flow_Post_RevA.pptx",
+  fieldToFlowCopy: "From_Field_to_Flow_Post_Copy.md",
+  fieldToFlowReadme: "README_From_Field_to_Flow.txt",
+  projectCreationFolder: "Project Creation PRD",
+  projectCreationFile: "FlexVision_AI_ChatBot_Project_Creation_PRD_RevC.md",
+  docsLabel: "Engineering Docs",
+  docsNote: "Linked from the Flex-Vision Engineering Docs folder on this computer. This is the live folder, not a copy.",
+  liveTracker: "https://chatgpt.com/space/page_16a59a0cad088191a2cb4a19ccb4bf36",
+} as const

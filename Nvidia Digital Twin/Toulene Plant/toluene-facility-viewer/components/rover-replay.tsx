@@ -24,6 +24,7 @@ export function RoverReplay({ run, onPose }: { run: NormalizedRun; onPose?: (pos
         <h2 className="text-sm font-semibold text-foreground">{run.vehicle_ref}</h2>
         <p className="mt-1 text-[11px] text-muted-foreground">{run.route}</p>
         <p className="text-[10px] text-muted-foreground">{run.label}. Executed MAVS commit {run.executed_commit}.</p>
+        <p className="mt-1 text-[10px] text-muted-foreground">Synthetic fixture only. Use the regression lab panel for the Proposed MAVS-REG matrix.</p>
       </div>
       <div className="flex min-w-0 flex-col">
         <div className="mb-2 flex flex-wrap gap-1">

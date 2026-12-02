@@ -1,0 +1,39 @@
+{
+  "schema": "flexvision.smart-facility.electrical-connections",
+  "schemaVersion": "1.3.0",
+  "planId": "FACILITY-PLAN-001",
+  "revision": "D",
+  "status": "PROPOSED",
+  "sourcePlan": "FlexVision_Site_Placement_Register_RevA",
+  "notes": [
+    "Relative markers only; not surveyed.",
+    "East power yard behind facility; north process LINE → DISC → FEED.",
+    "BBMS / BESS yards further east behind XFMR."
+  ],
+  "nodes": [
+    { "id": "GRID-POC-001", "zoneId": "XFMR", "marker": [44, 8], "status": "PENDING_SOURCE" },
+    { "id": "XFMR-001", "zoneId": "XFMR", "marker": [32, 8], "status": "PROPOSED" },
+    { "id": "SWGR-001", "zoneId": "XFMR", "marker": [36, 5], "status": "PROPOSED" },
+    { "id": "BUS-001", "zoneId": "XFMR", "marker": [36, 11], "status": "PROPOSED" },
+    { "id": "MTR-001", "zoneId": "XFMR", "marker": [34, 13], "status": "PROPOSED" },
+    { "id": "BBMS-001", "zoneId": "BBMS", "marker": [40, 2], "status": "PROPOSED" },
+    { "id": "CTRL-001", "zoneId": "BBMS", "marker": [42, 1], "status": "PROPOSED" },
+    { "id": "DISC-001", "zoneId": "DISC", "marker": [32, 10], "status": "PROPOSED", "note": "Between BESS yard and east-side toluene LINE" },
+    { "id": "FEED-PROCESS-001", "zoneId": "FEED", "marker": [28, 6], "status": "PROPOSED", "note": "At east-side toluene LINE" },
+    { "id": "BESS-001", "zoneId": "BESS", "marker": [40, 14], "status": "PROPOSED" },
+    { "id": "BMS-001", "zoneId": "BESS", "marker": [42, 15], "status": "PROPOSED" }
+  ],
+  "edges": [
+    { "id": "E-GRID-XFMR", "from": "GRID-POC-001", "to": "XFMR-001" },
+    { "id": "E-XFMR-SWGR", "from": "XFMR-001", "to": "SWGR-001" },
+    { "id": "E-SWGR-BUS", "from": "SWGR-001", "to": "BUS-001" },
+    { "id": "E-BUS-MTR", "from": "BUS-001", "to": "MTR-001" },
+    { "id": "E-BUS-DISC", "from": "BUS-001", "to": "DISC-001" },
+    { "id": "E-BESS-DISC", "from": "BESS-001", "to": "DISC-001" },
+    { "id": "E-DISC-FEED", "from": "DISC-001", "to": "FEED-PROCESS-001" },
+    { "id": "E-BUS-BBMS", "from": "BUS-001", "to": "BBMS-001" },
+    { "id": "E-BBMS-CTRL", "from": "BBMS-001", "to": "CTRL-001" },
+    { "id": "E-BUS-BESS", "from": "BUS-001", "to": "BESS-001" },
+    { "id": "E-BESS-BMS", "from": "BESS-001", "to": "BMS-001" }
+  ]
+}

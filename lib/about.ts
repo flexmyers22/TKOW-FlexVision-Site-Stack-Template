@@ -53,7 +53,7 @@ export const company = {
   display_name: 'Flex-Vision LLC',
   purpose: 'Connect product design, robotics, and manufacturing into a clear path from concept to build.',
   overview: 'Flex-Vision LLC is building a public record of that path: engineering services, a product collection, and an engineering workspace on this website. This overview uses language already published on the site. Revenue, customer counts, signed demand, and market share are not recorded here.',
-  last_reviewed: '2026-11-25',
+  last_reviewed: '2026-11-26',
   public_claim_status: 'Approved for public release',
   capabilities: [
     { title: 'Robotics and controls', copy: 'Embedded systems, industrial I/O, machine vision, and automation studies.' },
@@ -66,11 +66,11 @@ export const workstreams: Workstream[] = [
   { workstream_id: 'WS-001', name: 'Public website', description: 'Homepage, collection, newsletter, and this About record.', status: 'In progress', last_updated: '2026-11-23' },
   { workstream_id: 'WS-002', name: 'Engineering workspace', description: 'AI chat grounded in the engineering library, with CAD, MATLAB, and credential tools in that workspace.', status: 'In progress', last_updated: '2026-11-23' },
   { workstream_id: 'WS-003', name: 'Product collection', description: 'Garment and product records shown in the collection lookbook.', status: 'In progress', last_updated: '2026-11-23' },
-  { workstream_id: 'WS-004', name: 'CAD to manufacturing handoff', description: 'Product workspace records for geometry, drawings, and manufacturing notes. Release status remains proposed until evidence is attached.', status: 'In progress', last_updated: '2026-11-23' },
+  { workstream_id: 'WS-004', name: 'CAD to manufacturing handoff', description: 'Product workspace records for geometry, drawings, and manufacturing notes. The 26 Nov 2026 progress review confirms documented templates; live product records, validation evidence, and connected integrations remain Unknown.', status: 'In progress', last_updated: '2026-11-26' },
 ]
 
 export const markets: Market[] = [
-  { market_id: 'MKT-001', market_name: 'Product engineering and manufacturing handoff', status: 'Exploratory', research_question: 'Which product teams need a recorded path from geometry to a manufacturing handoff?', activity: 'The site publishes CAD-to-manufacturing service language and a local product workspace.', observation: 'Validated demand is not recorded.', confidence: 'Exploratory' },
+  { market_id: 'MKT-001', market_name: 'Product engineering and manufacturing handoff', status: 'Exploratory', research_question: 'Which product teams need a recorded path from geometry to a manufacturing handoff?', activity: 'The site publishes CAD-to-manufacturing service language and a local product workspace. A 26 Nov 2026 progress review is filed with the workspace.', observation: 'Validated demand is not recorded. Live Product Studio product records were unavailable to that review.', confidence: 'Exploratory' },
   { market_id: 'MKT-002', market_name: 'Digital twin', status: 'Exploratory', research_question: 'Which equipment and facility reviews should stay beside the engineering record as a digital twin?', activity: 'A digital twin workspace is in development for equipment and facility review.', observation: 'A customer deployment count is not recorded. Surveyed facility coordinates are not recorded as verified.', confidence: 'Exploratory' },
   { market_id: 'MKT-004', market_name: 'Robotics', status: 'Exploratory', research_question: 'Where does a robotics study sit beside the product record?', activity: 'The public site places robotics on the path from concept to build.', observation: 'A deployed robot count is not recorded.', confidence: 'Exploratory' },
   { market_id: 'MKT-005', market_name: 'Controls', status: 'Exploratory', research_question: 'Which control and industrial I/O studies belong with the product handoff?', activity: 'Service language covers embedded systems, industrial I/O, and automation studies.', observation: 'An installed control-system count is not recorded.', confidence: 'Exploratory' },

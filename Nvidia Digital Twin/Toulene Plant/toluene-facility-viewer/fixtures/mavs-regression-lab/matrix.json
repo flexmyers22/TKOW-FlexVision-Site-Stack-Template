@@ -1,0 +1,16 @@
+{
+  "package": "FlexVision_MAVS_Regression_Lab_Source_RevA",
+  "revision": "Rev A",
+  "status": "Proposed",
+  "repo": "https://github.com/Mississippi-State-University-OTM/MAVS",
+  "api_focus": "UpdateMavsVehicle",
+  "cases": [
+    "MAVS-REG-001",
+    "MAVS-REG-002",
+    "MAVS-REG-003",
+    "MAVS-REG-004",
+    "MAVS-REG-005"
+  ],
+  "terrain": ["Dry baseline", "Snow", "Ice"],
+  "note": "Expectations are proposed until tested against a pinned MAVS checkout. No friction coefficients or API signatures are assumed."
+}

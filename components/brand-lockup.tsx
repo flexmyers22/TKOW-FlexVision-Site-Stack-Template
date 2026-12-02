@@ -1,6 +1,6 @@
 export function BrandLockup({
   homeHref = '/',
-  markHref = '/collection',
+  markHref = '/ai-chat',
   markSrc = '/logos/flexvision-mark.png',
   markCurrent = false,
 }: {
@@ -11,7 +11,7 @@ export function BrandLockup({
 }) {
   return (
     <div className="brand">
-      <a className="brand-mark" href={markHref} aria-label="Lookbook collection" aria-current={markCurrent ? 'page' : undefined}>
+      <a className="brand-mark" href={markHref} aria-label="AI Chat" aria-current={markCurrent ? 'page' : undefined}>
         <img src={markSrc} alt="" />
       </a>
       <a href={homeHref} aria-label="Flex-Vision home">

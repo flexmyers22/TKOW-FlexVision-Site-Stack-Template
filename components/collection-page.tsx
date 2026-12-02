@@ -124,7 +124,7 @@ export function CollectionPage() {
     <div className="fv-home">
       <header className="topbar">
         <nav className="nav wrap" aria-label="Main navigation">
-          <BrandLockup markCurrent />
+          <BrandLockup />
           <div className="nav-links">
             <a href="/#services">Services</a>
             <a href="/collection" aria-current="page">Collection</a>

@@ -2,12 +2,26 @@
 
 import { useMemo, useRef } from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
-import { Html, OrbitControls, Environment, ContactShadows, Grid } from "@react-three/drei"
+import { OrbitControls, Environment, ContactShadows, Grid } from "@react-three/drei"
 import { Quaternion, Vector3 } from "three"
 import { EquipmentMesh } from "./equipment-mesh"
 import { PipeRun } from "./pipe-run"
+import { SceneLabel } from "./scene-label"
+import { PlacePlane } from "./place-plane"
+import { FacilityShell } from "./facility-shell"
+import { WallPallet } from "./wall-pallet"
+import { BessYard } from "./bess-yard"
 import { PLANT_PIPES, type Equipment } from "@/lib/plant-data"
 import { ROOM_ZONES, roomZoneById } from "@/lib/room-zones"
+import { MAVS_TERRAIN_SCENARIOS, terrainScenarioById } from "@/lib/mavs-regression-lab"
+import {
+  BESS_YARD_NODE_IDS,
+  ELECTRICAL_EDGES,
+  ELECTRICAL_NODES,
+  electricalNodeById,
+  nodeWorldPosition,
+} from "@/lib/electrical-connections"
+import { SITE_DIMENSIONS } from "@/lib/site-dimensions"
 import { ACCENT_HEX, FLOOR_COLOR, TERRAIN_COLOR } from "@/lib/scene-colors"
 
 interface PlantSceneProps {
@@ -18,10 +32,32 @@ interface PlantSceneProps {
   onSelectArea?: (id: string) => void
   rover?: { x_m: number; y_m: number } | null
   roverPath?: { x_m: number; y_m: number }[]
+  terrainId?: string | null
+  placeMode?: boolean
+  areaPlacements?: Record<string, { x: number; z: number }>
+  onPlace?: (id: string, x: number, z: number) => void
+  selectedElectricalId?: string | null
+  onSelectElectrical?: (zoneId: string, componentId: string) => void
 }
 
-export function PlantScene({ equipment, selectedTag, onSelect, areaId = null, onSelectArea, rover, roverPath = [] }: PlantSceneProps) {
+export function PlantScene({
+  equipment,
+  selectedTag,
+  onSelect,
+  areaId = null,
+  onSelectArea,
+  rover,
+  roverPath = [],
+  terrainId = null,
+  placeMode = false,
+  areaPlacements = {},
+  onPlace,
+  selectedElectricalId = null,
+  onSelectElectrical,
+}: PlantSceneProps) {
   const byTag = (tag: string) => equipment.find((e) => e.tag === tag) as Equipment
+  const terrain = terrainScenarioById(terrainId)
+  const placeTarget = selectedTag ?? areaId
 
   return (
     <Canvas
@@ -31,7 +67,7 @@ export function PlantScene({ equipment, selectedTag, onSelect, areaId = null, on
       onPointerMissed={() => onSelect(null)}
     >
       <color attach="background" args={[FLOOR_COLOR]} />
-      <fog attach="fog" args={[FLOOR_COLOR, 70, 130]} />
+      <fog attach="fog" args={[FLOOR_COLOR, 90, 180]} />
 
       <ambientLight intensity={0.5} />
       <directionalLight
@@ -39,34 +75,45 @@ export function PlantScene({ equipment, selectedTag, onSelect, areaId = null, on
         intensity={1.6}
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-20}
-        shadow-camera-right={20}
-        shadow-camera-top={20}
-        shadow-camera-bottom={-20}
+        shadow-camera-left={-28}
+        shadow-camera-right={28}
+        shadow-camera-top={28}
+        shadow-camera-bottom={-28}
       />
       <Environment preset="warehouse" />
 
-      <Terrain />
+      <Terrain surfaceTint={terrain?.tint ?? null} />
       {/* Plant floor. The slab is the facility interior. Terrain continues outside it. */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
-        <planeGeometry args={[46, 36]} />
+        <planeGeometry args={[SITE_DIMENSIONS.facilitySlab.widthX, SITE_DIMENSIONS.facilitySlab.depthZ]} />
         <meshStandardMaterial color={FLOOR_COLOR} metalness={0.1} roughness={0.9} />
       </mesh>
+      <FacilityShell
+        selected={areaId === "SHELL" || areaId === "Z-ROOM-001"}
+        onSelect={() => onSelectArea?.("SHELL")}
+      />
       <Grid
         position={[0, 0, 0]}
-        args={[60, 60]}
+        args={[80, 80]}
         cellSize={1}
         cellThickness={0.6}
         cellColor="#2c3038"
         sectionSize={5}
         sectionThickness={1}
         sectionColor="#6d7380"
-        fadeDistance={70}
+        fadeDistance={100}
         fadeStrength={1.5}
         infiniteGrid
       />
 
-      <ContactShadows position={[0, 0.01, 0]} opacity={0.5} scale={50} blur={2.2} far={12} />
+      <ContactShadows position={[0, 0.01, 0]} opacity={0.5} scale={70} blur={2.2} far={12} />
+
+      {/* Click-to-place ground (under units). Drag stays with OrbitControls. */}
+      <PlacePlane
+        enabled={placeMode}
+        activeId={placeTarget}
+        onPlace={(id, x, z) => onPlace?.(id, x, z)}
+      />
 
       {/* Pipe network */}
       {PLANT_PIPES.map((pipe) => {
@@ -85,31 +132,90 @@ export function PlantScene({ equipment, selectedTag, onSelect, areaId = null, on
           equipment={eq}
           selected={selectedTag === eq.tag}
           onSelect={onSelect}
+          placeMode={placeMode}
         />
       ))}
 
       {roverPath.length > 1 && <RoverRoute poses={roverPath} />}
       {rover && <PlantRover position={[rover.x_m, 0, rover.y_m]} />}
 
-      <ProductionLine selected={areaId === "LINE"} onSelect={() => onSelectArea?.("LINE")} />
+      <ProductionLine
+        selected={areaId === "LINE"}
+        onSelect={() => onSelectArea?.("LINE")}
+        placeMode={placeMode}
+        placement={areaPlacements.LINE}
+      />
+      <ExtruderCell
+        selected={areaId === "EXTRUDE"}
+        onSelect={() => onSelectArea?.("EXTRUDE")}
+        placeMode={placeMode}
+        placement={areaPlacements.EXTRUDE}
+      />
       <PowerFeed selected={areaId === "XFMR"} onSelect={() => onSelectArea?.("XFMR")} />
-      {ROOM_ZONES.filter((zone) => zone.id !== "LINE").map((zone) => (
-        <AreaPad
-          key={zone.id}
-          id={zone.id === "ROVER" ? "Rover" : zone.id === "VEHICLE" ? "Vehicle" : zone.id}
-          name={zone.id === "ROVER" || zone.id === "VEHICLE" ? "Parking" : zone.name}
-          position={[zone.marker[0], 0.04, zone.marker[1]]}
-          selected={areaId === zone.id}
-          onSelect={() => onSelectArea?.(zone.id)}
-        />
-      ))}
-      <AreaFocus zoneId={areaId} />
+      <ElectricalArchitecture
+        selectedId={areaId}
+        onSelectZone={(zoneId) => onSelectArea?.(zoneId)}
+      />
+      <BessYard
+        selectedId={areaId}
+        selectedComponent={selectedElectricalId}
+        onSelect={(zoneId, componentId) => {
+          onSelectElectrical?.(zoneId, componentId)
+          onSelectArea?.(zoneId)
+        }}
+      />
+      <WallPallet
+        selected={areaId === "WALL-PALLET"}
+        onSelect={() => onSelectArea?.("WALL-PALLET")}
+        placement={areaPlacements["WALL-PALLET"]}
+      />
+      <WallBoard selected={areaId === "BOARD"} onSelect={() => onSelectArea?.("BOARD")} />
+      {ROOM_ZONES.filter((zone) => zone.id !== "LINE" && zone.id !== "EXTRUDE" && zone.id !== "BOARD" && zone.id !== "SHELL" && zone.id !== "WALL-PALLET" && zone.id !== "FEED" && zone.id !== "DISC" && zone.id !== "BESS" && zone.id !== "PCS" && zone.id !== "BAT-RACK" && !zone.id.startsWith("TERRAIN-")).map((zone) => {
+        const placed = areaPlacements[zone.id]
+        return (
+          <AreaPad
+            key={zone.id}
+            id={
+              zone.id === "ROVER" ? "Rover"
+              : zone.id === "VEHICLE" ? "Vehicle"
+              : zone.id === "BBMS" ? "BBMS"
+              : zone.id === "BESS" ? "BESS"
+              : zone.id
+            }
+            name={
+              zone.id === "ROVER" || zone.id === "VEHICLE" ? "Parking"
+              : zone.id === "BBMS" ? "Building BMS yard"
+              : zone.id === "BESS" ? "Battery BMS yard"
+              : zone.name
+            }
+            position={[placed?.x ?? zone.marker[0], 0.04, placed?.z ?? zone.marker[1]]}
+            selected={areaId === zone.id}
+            onSelect={() => onSelectArea?.(zone.id)}
+            placeMode={placeMode}
+          />
+        )
+      })}
+      {MAVS_TERRAIN_SCENARIOS.map((scenario) => {
+        const placed = areaPlacements[scenario.id]
+        return (
+          <AreaPad
+            key={scenario.id}
+            id={scenario.id.replace("TERRAIN-", "")}
+            name={scenario.name}
+            position={[placed?.x ?? scenario.marker[0], 0.05, placed?.z ?? scenario.marker[1]]}
+            selected={areaId === scenario.id || terrainId === scenario.id}
+            onSelect={() => onSelectArea?.(scenario.id)}
+            placeMode={placeMode}
+          />
+        )
+      })}
+      <AreaFocus zoneId={areaId} areaPlacements={areaPlacements} />
 
       <OrbitControls
         makeDefault
         enablePan
         minDistance={6}
-        maxDistance={80}
+        maxDistance={120}
         maxPolarAngle={Math.PI / 2.1}
         target={[0, 0, 0]}
       />
@@ -117,18 +223,20 @@ export function PlantScene({ equipment, selectedTag, onSelect, areaId = null, on
   )
 }
 
-function Terrain() {
-  const mounds: [number, number, number][] = [[-30, 22, 7], [34, -6, 5], [-26, -24, 6], [6, 36, 4.5]]
+function Terrain({ surfaceTint }: { surfaceTint: string | null }) {
+  const mounds: [number, number, number][] = [[-30, 22, 7], [34, -6, 5], [-26, -24, 6], [6, 36, 4.5], [-40, -30, 6], [45, 18, 5]]
+  const ground = surfaceTint ?? TERRAIN_COLOR
+  const { widthX, depthZ } = SITE_DIMENSIONS.terrain
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.08, 0]} receiveShadow>
-        <planeGeometry args={[140, 140]} />
-        <meshStandardMaterial color={TERRAIN_COLOR} roughness={1} metalness={0} />
+        <planeGeometry args={[widthX, depthZ]} />
+        <meshStandardMaterial color={ground} roughness={1} metalness={0} />
       </mesh>
       {mounds.map(([x, z, size]) => (
         <mesh key={`${x}-${z}`} position={[x, -0.15, z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <circleGeometry args={[size, 24]} />
-          <meshStandardMaterial color="#3a342c" roughness={1} />
+          <meshStandardMaterial color={surfaceTint ? ground : "#3a342c"} roughness={1} />
         </mesh>
       ))}
     </group>
@@ -194,16 +302,30 @@ function Conductor({ from, to, selected }: { from: [number, number, number]; to:
 }
 
 function PowerFeed({ selected, onSelect }: { selected: boolean; onSelect: () => void }) {
-  const phases: [number, number, number][] = [[30, 1.85, 7.35], [30, 1.85, 8], [30, 1.85, 8.65]]
-  const ends: [number, number, number][] = [[-0.7, 0.45, -3.4], [0, 0.45, -4], [0.7, 0.45, -4.6]]
+  // XFMR stub to site bus; process load is BUS → DISC → FEED behind LINE.
+  const xfmr = roomZoneById("XFMR")?.marker ?? [32, 8]
+  const [sx, sz] = xfmr
+  const phases: [number, number, number][] = [
+    [sx, 1.85, sz - 0.65],
+    [sx, 1.85, sz],
+    [sx, 1.85, sz + 0.65],
+  ]
+  const bus = electricalNodeById("BUS-001")
+  const busX = bus?.marker[0] ?? 36
+  const busZ = bus?.marker[1] ?? 11
+  const ends: [number, number, number][] = [
+    [busX - 0.4, 0.9, busZ],
+    [busX, 0.9, busZ],
+    [busX + 0.4, 0.9, busZ],
+  ]
   return (
     <group onClick={(event) => { event.stopPropagation(); onSelect() }}>
-      <mesh position={[30, 0.85, 8]} castShadow>
+      <mesh position={[sx, 0.85, sz]} castShadow>
         <boxGeometry args={[2.2, 1.5, 1.5]} />
         <meshStandardMaterial color="#aeb4bf" metalness={0.55} roughness={0.4} />
       </mesh>
-      {phases.map(([, , z]) => (
-        <mesh key={z} position={[30, 1.75, z]} castShadow>
+      {phases.map((from) => (
+        <mesh key={from[2]} position={[from[0], 1.75, from[2]]} castShadow>
           <cylinderGeometry args={[0.07, 0.07, 0.32, 10]} />
           <meshStandardMaterial color="#d7d9dd" metalness={0.7} roughness={0.3} />
         </mesh>
@@ -215,21 +337,192 @@ function PowerFeed({ selected, onSelect }: { selected: boolean; onSelect: () => 
   )
 }
 
-function ProductionLine({ selected, onSelect }: { selected: boolean; onSelect: () => void }) {
-  const color = selected ? ACCENT_HEX : "#6d7380"
+/** Proposed smart-facility one-line pads + connections (Rev B digital plan). */
+function ElectricalArchitecture({
+  selectedId,
+  onSelectZone,
+}: {
+  selectedId: string | null
+  onSelectZone: (zoneId: string) => void
+}) {
+  const highlight =
+    selectedId === "XFMR" ||
+    selectedId === "BBMS" ||
+    selectedId === "BESS" ||
+    selectedId === "PCS" ||
+    selectedId === "BAT-RACK" ||
+    selectedId === "DISC" ||
+    selectedId === "FEED" ||
+    selectedId === "LINE"
+
   return (
     <group>
+      {ELECTRICAL_EDGES.map((edge) => {
+        const from = electricalNodeById(edge.from)
+        const to = electricalNodeById(edge.to)
+        if (!from || !to) return null
+        return (
+          <Conductor
+            key={edge.id}
+            from={nodeWorldPosition(from, edge.type === "supervisory" || edge.type === "sense" ? 0.55 : 0.4)}
+            to={nodeWorldPosition(to, edge.type === "supervisory" || edge.type === "sense" ? 0.55 : 0.4)}
+            selected={highlight}
+          />
+        )
+      })}
+      {ELECTRICAL_NODES.filter((node) => node.id !== "XFMR-001" && !BESS_YARD_NODE_IDS.has(node.id)).map((node) => {
+        const selected = selectedId === node.zoneId
+        const isControl = node.kind.includes("management") || node.kind === "site_controller"
+        const isFeed = node.kind === "feeder" || node.kind === "disconnect"
+        const color = selected ? ACCENT_HEX : isControl ? "#7a8494" : isFeed ? "#c4a574" : "#aeb4bf"
+        const size: [number, number, number] = isFeed
+          ? [2.2, 1.1, 1.4]
+          : isControl
+            ? [1.4, 0.7, 0.9]
+            : [1.6, 0.85, 1.1]
+        return (
+          <group key={node.id} position={nodeWorldPosition(node, isFeed ? 0.55 : 0.35)}>
+            {/* Larger hit mesh so FEED/DISC stay clickable outdoors */}
+            <mesh
+              castShadow
+              onClick={(event) => {
+                event.stopPropagation()
+                if (node.zoneId) onSelectZone(node.zoneId)
+              }}
+              onPointerOver={(event) => {
+                event.stopPropagation()
+                document.body.style.cursor = "pointer"
+              }}
+              onPointerOut={() => {
+                document.body.style.cursor = "auto"
+              }}
+            >
+              <boxGeometry args={size} />
+              <meshStandardMaterial color={color} metalness={0.45} roughness={0.45} />
+            </mesh>
+            <SceneLabel
+              position={[0, size[1] / 2 + 0.55, 0]}
+              title={node.id}
+              subtitle={`${node.label} · Proposed`}
+              selected={selected}
+              color={color}
+              fontSize={0.22}
+            />
+          </group>
+        )
+      })}
+    </group>
+  )
+}
+
+function WallBoard({ selected, onSelect }: { selected: boolean; onSelect: () => void }) {
+  const color = selected ? ACCENT_HEX : "#aeb4bf"
+  const marker = roomZoneById("BOARD")?.marker ?? [0, -16.5]
+  // Face into the room from the south (back) wall.
+  return (
+    <group
+      position={[marker[0], 0, marker[1]]}
+      onClick={(event) => { event.stopPropagation(); onSelect() }}
+    >
+      <mesh position={[0, 1.8, -0.12]} castShadow>
+        <boxGeometry args={[8.4, 3.4, 0.18]} />
+        <meshStandardMaterial color="#2a2e36" metalness={0.15} roughness={0.75} />
+      </mesh>
+      <mesh position={[0, 1.8, -0.02]}>
+        <planeGeometry args={[7.6, 2.8]} />
+        <meshStandardMaterial color={selected ? "#1a1e24" : "#111318"} metalness={0.05} roughness={0.9} />
+      </mesh>
+      {[ -2.4, -0.8, 0.8, 2.4 ].map((x) => (
+        <mesh key={x} position={[x, 1.9, 0.01]}>
+          <planeGeometry args={[1.2, 1.6]} />
+          <meshStandardMaterial color={color} metalness={0.2} roughness={0.7} />
+        </mesh>
+      ))}
+      <SceneLabel position={[0, 3.7, 0.1]} title="Engineering Tracker Board" selected={selected} color={color} fontSize={0.32} />
+    </group>
+  )
+}
+
+function ProductionLine({
+  selected,
+  onSelect,
+  placeMode = false,
+  placement,
+}: {
+  selected: boolean
+  onSelect: () => void
+  placeMode?: boolean
+  placement?: { x: number; z: number }
+}) {
+  const zone = roomZoneById("LINE")
+  const marker = zone?.marker ?? [0, 28]
+  const color = selected ? ACCENT_HEX : "#6d7380"
+  return (
+    <group
+      position={[placement?.x ?? marker[0], 0, placement?.z ?? marker[1]]}
+      onClick={(event) => { event.stopPropagation(); onSelect() }}
+    >
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]}>
+        <planeGeometry args={[10, 6]} />
+        <meshStandardMaterial color={color} />
+      </mesh>
+      <mesh position={[0, 0.55, 0]} castShadow>
+        <boxGeometry args={[3.2, 0.9, 1.4]} />
+        <meshStandardMaterial color="#aeb4bf" metalness={0.45} roughness={0.4} />
+      </mesh>
+      <SceneLabel
+        position={[0, 1.5, 0]}
+        title="Toluene Line"
+        subtitle={placeMode && selected ? "Click ground to place" : "Exterior pad · Proposed"}
+        selected={selected}
+        color={color}
+        fontSize={0.28}
+      />
+    </group>
+  )
+}
+
+function ExtruderCell({
+  selected,
+  onSelect,
+  placeMode = false,
+  placement,
+}: {
+  selected: boolean
+  onSelect: () => void
+  placeMode?: boolean
+  placement?: { x: number; z: number }
+}) {
+  const zone = roomZoneById("EXTRUDE")
+  const marker = zone?.marker ?? [0, 2]
+  const color = selected ? ACCENT_HEX : "#6d7380"
+  return (
+    <group
+      position={[placement?.x ?? marker[0], 0, placement?.z ?? marker[1]]}
+      onClick={(event) => { event.stopPropagation(); onSelect() }}
+    >
       {[[0, -4, 22, 0.12], [0, 6, 22, 0.12], [-11, 1, 0.12, 10], [11, 1, 0.12, 10]].map(([x, z, w, d]) => (
-        <mesh key={`${x}-${z}`} position={[x, 0.05, z]} rotation={[-Math.PI / 2, 0, 0]} onClick={(event) => { event.stopPropagation(); onSelect() }}>
+        <mesh key={`${x}-${z}`} position={[x, 0.05, z]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[w, d]} />
           <meshStandardMaterial color={color} />
         </mesh>
       ))}
-      <Html position={[0, 1.2, 1]} center distanceFactor={16}>
-        <button type="button" onClick={onSelect} className="pointer-events-auto rounded-md border px-2 py-1 font-mono text-[10px]" style={{ borderColor: color, background: "rgba(17,19,24,0.88)", color: "#f3f4f6" }}>
-          Toluene Production Line
-        </button>
-      </Html>
+      <mesh position={[0, 0.7, 0]} castShadow>
+        <boxGeometry args={[2.4, 1.2, 1.1]} />
+        <meshStandardMaterial color="#d7d9dd" metalness={0.5} roughness={0.35} />
+      </mesh>
+      <mesh position={[1.5, 0.55, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+        <cylinderGeometry args={[0.28, 0.28, 1.8, 16]} />
+        <meshStandardMaterial color="#aeb4bf" metalness={0.55} roughness={0.3} />
+      </mesh>
+      <SceneLabel
+        position={[0, 1.8, 1]}
+        title="Plate Extruder"
+        subtitle={placeMode && selected ? "Click ground to place" : "Interior · Proposed"}
+        selected={selected}
+        color={color}
+        fontSize={0.3}
+      />
     </group>
   )
 }
@@ -240,12 +533,14 @@ function AreaPad({
   position,
   selected,
   onSelect,
+  placeMode = false,
 }: {
   id: string
   name: string
   position: [number, number, number]
   selected: boolean
   onSelect: () => void
+  placeMode?: boolean
 }) {
   return (
     <group position={position}>
@@ -253,26 +548,24 @@ function AreaPad({
         <planeGeometry args={[4.6, 3.2]} />
         <meshStandardMaterial color={selected ? ACCENT_HEX : "#2a2e36"} metalness={0.2} roughness={0.8} />
       </mesh>
-      <Html position={[0, 0.4, 0]} center distanceFactor={14}>
-        <button
-          type="button"
-          onClick={onSelect}
-          className="pointer-events-auto whitespace-nowrap rounded-md border px-2 py-1 text-center font-mono text-[10px] leading-tight"
-          style={{
-            borderColor: selected ? ACCENT_HEX : "rgba(174,180,191,0.45)",
-            background: "rgba(17,19,24,0.88)",
-            color: "#f3f4f6",
-          }}
-        >
-          <span className="block font-semibold">{id}</span>
-          <span className="block max-w-36 truncate text-[9px] text-[#aeb4bf]">{name}</span>
-        </button>
-      </Html>
+      <SceneLabel
+        position={[0, 0.4, 0]}
+        title={id}
+        subtitle={placeMode && selected ? "Click ground to place" : name}
+        selected={selected}
+        fontSize={0.26}
+      />
     </group>
   )
 }
 
-function AreaFocus({ zoneId }: { zoneId: string | null }) {
+function AreaFocus({
+  zoneId,
+  areaPlacements = {},
+}: {
+  zoneId: string | null
+  areaPlacements?: Record<string, { x: number; z: number }>
+}) {
   const { camera, controls } = useThree()
   const focusKey = useRef<string | null>(null)
   const settled = useRef(true)
@@ -291,12 +584,38 @@ function AreaFocus({ zoneId }: { zoneId: string | null }) {
     if (!zone) {
       target.current.set(0, 0, 0)
       desired.current.set(0, 46, 32)
-    } else if (zone.id === "LINE") {
-      target.current.set(0, 1.5, 2)
-      desired.current.set(8, 12, 16)
     } else {
-      target.current.set(zone.marker[0], 0.4, zone.marker[1])
-      desired.current.set(zone.marker[0] + 4, 8, zone.marker[1] + 8)
+      const placed = areaPlacements[zone.id]
+      const mx = placed?.x ?? zone.marker[0]
+      const mz = placed?.z ?? zone.marker[1]
+      if (zone.id === "LINE") {
+        target.current.set(mx, 0.6, mz)
+        desired.current.set(mx + 6, 12, mz + 10)
+      } else if (zone.id === "EXTRUDE") {
+        target.current.set(mx, 1.2, mz)
+        desired.current.set(mx + 8, 12, mz + 14)
+      } else if (zone.id === "BOARD") {
+        target.current.set(mx, 1.8, mz)
+        desired.current.set(mx, 4.5, mz + 9)
+      } else if (zone.id === "SHELL") {
+        target.current.set(0, 1.5, 0)
+        desired.current.set(18, 28, 28)
+      } else if (zone.id === "WALL-PALLET") {
+        target.current.set(mx, 1.2, mz)
+        desired.current.set(mx + 6, 10, mz + 10)
+      } else if (zone.id === "FEED" || zone.id === "DISC" || zone.id === "LINE") {
+        target.current.set(mx, 0.8, mz)
+        desired.current.set(mx + 6, 12, mz + 14)
+      } else if (zone.id === "BBMS" || zone.id === "BESS" || zone.id === "PCS" || zone.id === "BAT-RACK" || zone.id === "XFMR") {
+        target.current.set(mx, 0.5, mz)
+        desired.current.set(mx + 8, 14, mz + 12)
+      } else if (zone.id.startsWith("TERRAIN-")) {
+        target.current.set(mx, 0.2, mz)
+        desired.current.set(mx + 6, 14, mz + 10)
+      } else {
+        target.current.set(mx, 0.4, mz)
+        desired.current.set(mx + 4, 8, mz + 8)
+      }
     }
     orbit.target.lerp(target.current, 0.08)
     camera.position.lerp(desired.current, 0.08)

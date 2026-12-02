@@ -2,20 +2,21 @@
 
 import { useRef, useState } from "react"
 import { useFrame } from "@react-three/fiber"
-import { Html } from "@react-three/drei"
 import type { Group } from "three"
 import type { Equipment } from "@/lib/plant-data"
 import { STATUS_HEX, EQUIPMENT_BASE, EQUIPMENT_DARK, ACCENT_HEX } from "@/lib/scene-colors"
+import { SceneLabel } from "./scene-label"
 
 interface EquipmentMeshProps {
   equipment: Equipment
   selected: boolean
   onSelect: (tag: string) => void
+  placeMode?: boolean
 }
 
 // Renders a procedural stand-in for each plant unit. When real GLB files are
 // dropped into plant/glb, swap the inner geometry for a <primitive> from useGLTF.
-export function EquipmentMesh({ equipment, selected, onSelect }: EquipmentMeshProps) {
+export function EquipmentMesh({ equipment, selected, onSelect, placeMode = false }: EquipmentMeshProps) {
   const group = useRef<Group>(null)
   const [hovered, setHovered] = useState(false)
   const statusHex = STATUS_HEX[equipment.status]
@@ -63,32 +64,13 @@ export function EquipmentMesh({ equipment, selected, onSelect }: EquipmentMeshPr
         </mesh>
       </group>
 
-      <Html
+      <SceneLabel
         position={[0, unitHeight(equipment) + 1.1, 0]}
-        center
-        distanceFactor={12}
-        occlude={false}
-      >
-        <div
-          className="pointer-events-none select-none whitespace-nowrap rounded-md border px-2 py-1 text-center font-mono text-xs leading-tight backdrop-blur-sm"
-          style={{
-            borderColor: selected ? ACCENT_HEX : "rgba(255,255,255,0.15)",
-            background: "rgba(20,23,28,0.82)",
-            color: "#e6e8ec",
-          }}
-        >
-          <div className="font-semibold" style={{ color: selected ? ACCENT_HEX : "#e6e8ec" }}>
-            {equipment.tag}
-          </div>
-          <div className="flex items-center justify-center gap-1" style={{ color: statusHex }}>
-            <span
-              className="inline-block h-1.5 w-1.5 rounded-full"
-              style={{ background: statusHex }}
-            />
-            {equipment.status.toUpperCase()}
-          </div>
-        </div>
-      </Html>
+        title={equipment.tag}
+        subtitle={placeMode && selected ? "Click ground to place" : equipment.status.toUpperCase()}
+        selected={selected}
+        color={statusHex}
+      />
     </group>
   )
 }

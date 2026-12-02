@@ -40,7 +40,7 @@
 .fv-home .btn { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 700; border: 1px solid transparent; }
 .fv-home .btn-primary { background: var(--fv-line); color: var(--fv-black); }
 .fv-home .btn-secondary { border-color: var(--fv-platinum); color: #fff; }
-.fv-home .feature-visual { min-height: 350px; border: 1px solid rgba(215,217,221,.28); border-radius: 28px; position: relative; overflow: hidden; background: linear-gradient(140deg, #22262e, #111318 55%, #20242b); box-shadow: 0 28px 72px rgba(0,0,0,.3); }
+.fv-home .feature-visual { display: block; min-height: 350px; border: 1px solid rgba(215,217,221,.28); border-radius: 28px; position: relative; overflow: hidden; background: linear-gradient(140deg, #22262e, #111318 55%, #20242b); box-shadow: 0 28px 72px rgba(0,0,0,.3); color: inherit; text-decoration: none; cursor: pointer; }
 .fv-home .feature-visual::before { content: ""; position: absolute; inset: 0; opacity: .26; background-image: radial-gradient(rgba(215,217,221,.7) 1px, transparent 1.5px); background-size: 18px 18px; mask-image: linear-gradient(120deg, transparent, #000 72%); }
 .fv-home .orbit { position: absolute; width: 248px; height: 248px; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-18deg); border: 1px solid rgba(174,180,191,.75); border-radius: 50%; box-shadow: 0 0 0 25px rgba(174,180,191,.06), 0 0 0 52px rgba(174,180,191,.05); }
 .fv-home .orbit::before, .fv-home .orbit::after { content: ""; position: absolute; inset: 36px -24px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; }

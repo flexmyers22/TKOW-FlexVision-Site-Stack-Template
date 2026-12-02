@@ -81,10 +81,10 @@ export function FlexVisionHome() {
                   <a className="btn btn-secondary" href="/about">{values.heroSecondary}</a>
                 </div>
               </div>
-              <div className="feature-visual" role="img" aria-label="Abstract engineering and motion graphic">
+              <a className="feature-visual" href="/ai-chat" aria-label="Open AI Chat">
                 <div className="orbit"><div className="orbit-core"><img src="/logos/flexvision-mark.png" alt="" /></div></div>
                 <div className="visual-caption"><span>{values.heroCaptionOne}</span><span>{values.heroCaptionTwo}</span></div>
-              </div>
+              </a>
             </div>
           </section>
           <section className="section" id="services">
