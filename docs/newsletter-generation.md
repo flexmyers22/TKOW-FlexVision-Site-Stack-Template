@@ -18,9 +18,9 @@ The `/newsletter` page is generated from newsletter editions. Each edition is wr
 | Field | Where it appears |
 | --- | --- |
 | `title` | Lead story heading, issue list, log |
-| `lead` | Lead story paragraph (newest edition only) |
+| `lead` | Lead story paragraph (newest edition only). Generation targets about 350 characters |
 | `summary` | Issue list line, after the category and date |
-| `description` | Newsletter log row |
+| `description` | Newsletter log row. Generation targets about 350 characters |
 | `category` | Issue list and log. One of Research brief, Design reference, Engineering note, Product update |
 | `date` | Header line, issue list, log |
 | `quote` | Pull quote (from the newest edition that has one) |
@@ -61,7 +61,7 @@ That is the `Newsletter\Comic images` folder next to the `AI ChatBot` folder. To
 
 Placing an image copies it to `public/newsletter/images/<edition id>-<file name>`, so it ships with the next deploy. The original stays in the folder. Replacing, removing, or deleting an edition removes the old copy. A blank description saves as "Comic illustration for <edition title>".
 
-The newsletter header is `public/marketing/newsletter-header.png`. A comic image still shows as a thumbnail beside that edition in "In this issue" once the edition is published.
+The newsletter header is `public/marketing/newsletter-header.png`. Once published, a comic shows as a feature placement above **In this issue** (newest edition) and as a clickable thumbnail on each story row that has an image. Readers open the full comic in a dialog (**Click to view**). Placement detail is in `docs/newsletter-comic-placement/FlexVision_Newsletter_Comic_Click_View_Placement_RevA.md`.
 
 ## Publishing to flexvision.pro
 

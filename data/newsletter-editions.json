@@ -39,9 +39,9 @@
     "date": "2026-12-01",
     "category": "Research brief",
     "title": "Make the plant twin earn its keep on preventive maintenance",
-    "lead": "The December 2026 brief reads themes tracked from Into the Omniverse and Rockwell Automation Highlights in the TKOW LinkedIn newsletter workbook. Sensor-linked digital twins are most effective for preventive maintenance when they replay failures, surface asset risk early, and keep geometry, telemetry, and maintenance access on the same asset ID—not when they stop at a photorealistic render.",
+    "lead": "The December 2026 brief reads Into the Omniverse and Rockwell Automation Highlights from the TKOW newsletter workbook. Sensor-linked digital twins support preventive maintenance when they replay failures, flag asset risk early, and keep geometry, telemetry, and maintenance access on one asset ID—not when they stop at a photorealistic render.",
     "summary": "Twins cut reactive downtime only when IoT, asset IDs, and maintenance planning stay tied together; safety interlocks stay independent of the twin.",
-    "description": "December research brief on digital-twin effectiveness for preventive maintenance in manufacturing. Draws on Into the Omniverse / NVIDIA Newsroom and Rockwell Automation Highlights sources logged in TKOW_LinkedIn_Newsletters_With_The_Yield.xlsx, then maps the lesson to Flex-Vision plant-twin documentation rules.",
+    "description": "December research brief on digital-twin effectiveness for preventive maintenance in manufacturing. It maps Omniverse and Rockwell newsletter sources from the TKOW workbook to Flex-Vision plant-twin rules: keep asset IDs with maintenance access, link simulation outputs separately, and enforce safety interlocks independently of the twin.",
     "quote": {
       "text": "Interlocks must be designed and enforced independently of the digital twin.",
       "cite": "05_Project_Labs.md · Lab 4 — Agriculture/process digital twin"

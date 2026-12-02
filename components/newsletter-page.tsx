@@ -1,4 +1,5 @@
 import { BrandLockup } from '@/components/brand-lockup'
+import { NewsletterComicImage } from '@/components/newsletter-comic-image'
 import { NEWSLETTER_HEADER, publishedEditions, type NewsletterEdition } from '@/lib/server/newsletter'
 
 const COUNT_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
@@ -68,6 +69,17 @@ export async function NewsletterPage() {
             </section>
             {lead ? (
               <section className="doc-content">
+                {lead.image ? (
+                  <figure className="doc-comic-placement" aria-label="Edition comic">
+                    <NewsletterComicImage
+                      src={lead.image.src}
+                      alt={lead.image.alt}
+                      title={lead.title}
+                      variant="feature"
+                    />
+                    <figcaption>Comic for this issue. Click to open the full view.</figcaption>
+                  </figure>
+                ) : null}
                 <div className="doc-section-title">
                   <h3>In this issue</h3>
                   <a href="#newsletter-log">View log</a>
@@ -79,7 +91,14 @@ export async function NewsletterPage() {
                       <h4>{edition.title}</h4>
                       <p>{edition.category} · {formatDate(edition.date, 'short')}. {edition.summary}</p>
                     </div>
-                    {edition.image ? <img className="doc-thumb" src={edition.image.src} alt="" loading="lazy" /> : null}
+                    {edition.image ? (
+                      <NewsletterComicImage
+                        src={edition.image.src}
+                        alt={edition.image.alt}
+                        title={edition.title}
+                        variant="thumb"
+                      />
+                    ) : null}
                   </article>
                 ))}
                 {quoted?.quote ? (

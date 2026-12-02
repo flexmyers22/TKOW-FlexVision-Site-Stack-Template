@@ -53,9 +53,9 @@ Write plain, direct sentences for engineers and customers. No hype.
 Respond with one JSON object and no markdown, with these fields:
 - title: the headline, under 90 characters
 - category: one of ${NEWSLETTER_CATEGORIES.join(', ')}
-- lead: two or three sentences for the lead story
-- summary: one sentence for the issue list
-- description: two sentences for the newsletter log
+- lead: one paragraph of about 350 characters (roughly 320–380) for the lead story; two or three plain sentences, no filler
+- summary: one sentence for the issue list, under 180 characters
+- description: one paragraph of about 350 characters (roughly 320–380) for the newsletter log
 - quote: one sentence quoted or closely paraphrased from a passage, or an empty string
 - cited_chunk_ids: the bracketed ids of every passage you used`
 
