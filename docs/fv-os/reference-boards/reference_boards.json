@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "revision": "A",
+  "registered_on": "2027-01-01",
+  "purpose": "Visual design reference metadata for Flex-Vision OS",
+  "records": [
+    {
+      "reference_id": ".FV-OS-REFERENCE-BOARD-001",
+      "title": "Shapes and OS architecture",
+      "media_type": "image/webp",
+      "image": null,
+      "image_storage": "private_source_not_published",
+      "capture_date": null,
+      "registered_on": "2027-01-01",
+      "status": "Proposed",
+      "evidence_type": "visual_reference",
+      "observations": [
+        "Circular shard geometry and QR-style finder-marker artwork",
+        "Barcode identity labels, selected-component webpage and production workspace printouts",
+        "Colored processor blocks, geometric reference material and paper templates"
+      ],
+      "intended_applications": [
+        "Shapes component registry and page assembly",
+        "File intake, component identity and scan URL routing",
+        "Proposed chip-command and browser reporting architecture"
+      ],
+      "limitations": "Finder artwork alone is not a decodable QR code; no hardware behavior or electrical specification is established by the photograph.",
+      "documentation": ".FV-OS-REFERENCE-BOARD-001.md"
+    },
+    {
+      "reference_id": ".FV-OS-REFERENCE-BOARD-002",
+      "title": "Product and geometric design",
+      "media_type": "image/jpeg",
+      "image": null,
+      "image_storage": "private_source_not_published",
+      "capture_date": null,
+      "registered_on": "2027-01-01",
+      "status": "Proposed",
+      "evidence_type": "visual_reference",
+      "observations": [
+        "Shard-pattern repeats and alphabet/numeral design studies",
+        "Apparel, hats, footwear sole, mask and full-suit drawings",
+        "Product graphic and garment layout concepts"
+      ],
+      "intended_applications": [
+        "Geometric asset catalog and product component pages",
+        "Proposed CAD and production workspace references",
+        "Product identity and label assignment"
+      ],
+      "limitations": "Artwork is conceptual; dimensions, materials, fit and manufacturing validation are not established.",
+      "documentation": ".FV-OS-REFERENCE-BOARD-002.md"
+    },
+    {
+      "reference_id": ".FV-OS-REFERENCE-BOARD-003",
+      "title": "Business and innovation vision",
+      "media_type": "image/webp",
+      "image": null,
+      "image_storage": "private_source_not_published",
+      "capture_date": null,
+      "registered_on": "2027-01-01",
+      "status": "Proposed",
+      "evidence_type": "visual_reference",
+      "observations": [
+        "Website and application development themes",
+        "Customer loyalty, entrepreneurship and innovation themes",
+        "Industrial equipment, energy technology and photography imagery"
+      ],
+      "intended_applications": [
+        "Product roadmap and business requirements",
+        "Proposed engineering and technology portfolio categories",
+        "Browser-facing product communication"
+      ],
+      "limitations": "Vision-board content is aspirational and is not evidence of actual investment, revenue, equipment ownership or operating capability.",
+      "documentation": ".FV-OS-REFERENCE-BOARD-003.md"
+    }
+  ]
+}
