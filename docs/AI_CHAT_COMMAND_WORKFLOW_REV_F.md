@@ -1,0 +1,8 @@
+# Flex-Vision AI Chat command workflow — Rev F
+Integrates the six user-supplied original icon geometries beneath the existing /ai-chat composer. Required steps are Read and Read record. Other steps are optional. The existing chat request, evidence upload, model gateway, project authorization, microphone and job behavior are unchanged.
+
+Create local draft captures the current unsent composer text, displayed model label, selected evidence revision IDs, command order and optional local file metadata. The five downloads represent a review-only snapshot. Metadata picker is distinct from the existing evidence-upload button: it does not upload/store source bytes. SHA-256 is calculated where available for files up to 64 MiB; otherwise held. Numbered JPEG names retain frame-sequence zeros. Metadata is not evidence authorization. Exports can contain sensitive user text/revision IDs; save privately. The panel uses in-memory state, not saved browser history. Actual command execution and server validation are out of scope.
+
+Schemas FV-SITE-CHAT-DRAFT-1, FV-SITE-JDM-1 and FV-SITE-RECEIPT-1 are proposed inert site-native schemas, deliberately distinct from the standalone Rev E validator contract. The FV receipt is not executable firmware or a processor result. Do not connect it directly to shell, MCP, model tools or equipment. A reviewed backend contract is required first.
+
+Test: Node 24+ `node --test tests/ai-chat-command-draft.test.mjs`. In a local authorized development environment, run `pnpm install` and `pnpm build`, then verify /ai-chat on mobile/desktop, icon selections, metadata-only file handling, each export, and existing Send request/authentication behavior. No dependency installation or live deployment is implied.

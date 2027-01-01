@@ -45,6 +45,7 @@ import {
   type ChatResponse,
   type GenerationJob,
 } from '@/lib/engineering-api'
+import { CommandWorkflow } from '@/components/ai-chat-command-workflow'
 import { CHAT_MODELS, DEFAULT_CHAT_MODEL, type ChatModelId } from '@/lib/chat-models'
 import { WORKFLOW_PAGES, type WorkflowPage } from '@/lib/credential-pages'
 import { PIGGY_MAX_CENTS, type SavingsEntry, type WorkflowEvent } from '@/lib/piggybank-ledger'
@@ -172,6 +173,7 @@ export default function Page() {
   const [projectId, setProjectId] = useState(configuration.projectId)
   const [section, setSection] = useState<Section>('Engineering chat')
   const [mode, setMode] = useState<Mode>('Answer')
+  const [commandWorkflowEpoch, setCommandWorkflowEpoch] = useState(0)
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [input, setInput] = useState('')
   const [conversationId, setConversationId] = useState<string>()
@@ -290,6 +292,7 @@ export default function Page() {
   const activeJobs = jobs.filter((job) => !terminalJob(job.state))
 
   function beginNewConversation() {
+    setCommandWorkflowEpoch((current) => current + 1)
     setMessages([])
     setConversationId(undefined)
     setError('')
@@ -624,6 +627,13 @@ export default function Page() {
               </div>
               {mode === 'Request CAD' && <fieldset className="mt-2 border-t border-border/70 px-2 pt-2"><legend className="px-1 text-[10px] text-muted-foreground">Requested export formats</legend><div className="flex gap-4 text-xs text-muted-foreground">{['STEP', 'STL'].map((format) => <label key={format} className="flex items-center gap-2"><input type="checkbox" checked={cadFormats.includes(format)} onChange={(event) => setCadFormats((current) => event.target.checked ? [...current, format] : current.filter((value) => value !== format))} />{format}</label>)}</div></fieldset>}
             </form>
+            <CommandWorkflow
+              key={JSON.stringify([projectId, conversationId ?? 'new', commandWorkflowEpoch])}
+              text={input}
+              workspace="Engineering"
+              modelLabel={CHAT_MODELS.find((item) => item.id === model)?.label ?? model}
+              revisionIds={selectedSourceIds}
+            />
             {voiceNote && <p className="mt-2 text-center text-[10px] text-emerald-300">{voiceNote}</p>}
             <p className="mt-2 text-center text-[10px] text-muted-foreground">Verify critical dimensions, units, and revisions before release. Generated drafts are not approvals. Microphone audio is sent to Fireflies and is not kept on this site.</p>
           </div>
