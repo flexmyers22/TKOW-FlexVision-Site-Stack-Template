@@ -1,0 +1,41 @@
+{
+  "classification": "synthetic",
+  "total_tickets": 400,
+  "draw": 300,
+  "selected_uid": "288dcc7f-0a09-454e-8682-5744ad710345",
+  "selected_job": "C",
+  "proposed_worker": "package_prepare",
+  "status": "selected_simulation",
+  "trace": [
+    {
+      "job_uid": "6420b368-a194-4414-941b-4f4e1a57a777",
+      "job": "A",
+      "counter_before": 0,
+      "tickets": 100,
+      "counter_after": 100,
+      "draw": 300,
+      "branch": "NEXT"
+    },
+    {
+      "job_uid": "27b0c107-a6bb-4955-bf82-5a6c3163976b",
+      "job": "B",
+      "counter_before": 100,
+      "tickets": 50,
+      "counter_after": 150,
+      "draw": 300,
+      "branch": "NEXT"
+    },
+    {
+      "job_uid": "288dcc7f-0a09-454e-8682-5744ad710345",
+      "job": "C",
+      "counter_before": 150,
+      "tickets": 250,
+      "counter_after": 400,
+      "draw": 300,
+      "branch": "SELECT"
+    }
+  ],
+  "dispatch_authorized": false,
+  "physical_outputs": false,
+  "completion_verified": false
+}

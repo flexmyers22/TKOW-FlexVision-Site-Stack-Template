@@ -1,0 +1,61 @@
+{
+  "revision": "A",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "6e609607556470f084c0c388378036fd2d9ef565c1ab8916dc80443e50a7ef77"
+    },
+    {
+      "path": "README.md",
+      "sha256": "2c96a06083c38872837fb57d77242db4a58355b604d95de4b57668c5a09eeffa"
+    },
+    {
+      "path": "docs/PRD.md",
+      "sha256": "c6769f01531c4655459541bb6d5f1c7508bef2a852faa82ea05c3c47ae450f20"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "sha256": "0f6f7e7073fcc93f4123e06b8f50a944a671cec00fe8838c3836fde46c5260f1"
+    },
+    {
+      "path": "docs/test_report.txt",
+      "sha256": "094c6093f27a88a52e7112d0a650a675990c3aa649534bbcb128d50d01edc1a1"
+    },
+    {
+      "path": "inputs/jobs.csv",
+      "sha256": "32af252aaa17f7eb02909c073ff3495663bfe0b6dda695d534ca6857012ab5f9"
+    },
+    {
+      "path": "inputs/ticket_algorithm.fv",
+      "sha256": "678307d23e5a3142d783afe4db281c55789c77240004cd1c66bbf2d63b153541"
+    },
+    {
+      "path": "output/counter_trace.csv",
+      "sha256": "9f650875e77f07d2e0ffe60174315f540bb2dcd96ed9c9231362a22baf874021"
+    },
+    {
+      "path": "output/decision.json",
+      "sha256": "6e96bdeb25d094c7b92908df423cda53291477cc1183afd455e2116f7c266981"
+    },
+    {
+      "path": "output/simulation.json",
+      "sha256": "5f5d6edb204557e765f56230b34b8fb7fdfbd7a72ca16ceafb92a5a012724e65"
+    },
+    {
+      "path": "src/scheduler.c",
+      "sha256": "64ccd97a5a869f5a999cad35c448c218d9e43c51bb195a378aa3aafc450d8fc2"
+    },
+    {
+      "path": "src/scheduler.py",
+      "sha256": "21ed17d5761dd740cfeb24e0e50d759adeda5892ce1100dee75ffdb93860c4a4"
+    },
+    {
+      "path": "tests/test_scheduler.py",
+      "sha256": "38ceb2b3cc8b4a1df2e052977dee777d6007760c67afc90cf3893786e7022558"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "f07f7fa0c6c337a5ad6905dbc9d85332f6262721417aa60702804bdd04f3bb2e"
+    }
+  ]
+}

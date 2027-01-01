@@ -1,0 +1,10 @@
+{
+  "classification": "synthetic",
+  "draws": 10000,
+  "counts": {
+    "C": 6370,
+    "A": 2449,
+    "B": 1181
+  },
+  "seed": 42
+}

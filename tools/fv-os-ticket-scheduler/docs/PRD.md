@@ -1,0 +1,12 @@
+# PRD — Linked-list ticket processor Rev A
+- FR1: accept typed CSV queue snapshot; validate UIDs, states, integer weights, allowlisted workers and total.
+- FR2: build singly linked runnable list; zero total returns idle; exact uniform integer draw range 0..T-1.
+- FR3: walk counter and record each NEXT/SELECT branch; emit one selected job or idle.
+- FR4: display ticket map, draw, cumulative meter, job identity, and selection uncertainty; no fake execution state.
+- FR5: produce JSON decision, CSV trace, simulation summary; keep any private research provenance outside the public source.
+- FR6: integrate proposed page/metadata/package routing only after independent authorization and atomic job claim. No hardware or email adapters.
+- FR7: future API: POST /api/scheduler/runs (authorized simulation only), GET /api/scheduler/runs/{run_uid} (scoped read), GET /api/scheduler/runs/{run_uid}/events (redacted audit); no deployment.
+- FR8: maintain separate allocation, work time, completion, retry and failure counters; actual production telemetry required.
+- NFR: immutable consistent snapshots, bounded sizes/weights, fair-share policy review, concurrency/timeout/replay handling, private storage and per-object authorization, auditable versioned policies.
+- UI build: native HTML/CSS/JS offline simulator. Python/C prototypes separate from kernel, firmware and production.
+- Acceptance: exhaustive 400 draws, boundary 99/100 and 149/150, invalid weights, duplicates, blocked and zero weights, idle, overflow, unknown worker, deterministic seed. C compile warning-free. Pending: real scheduler performance, concurrent claim, persistence, live device controls, deployment and Windows browser visual test.
