@@ -1,0 +1,4 @@
+job_uid,job,counter_before,tickets,counter_after,draw,branch
+6420b368-a194-4414-941b-4f4e1a57a777,A,0,100,100,300,NEXT
+27b0c107-a6bb-4955-bf82-5a6c3163976b,B,100,50,150,300,NEXT
+288dcc7f-0a09-454e-8682-5744ad710345,C,150,250,400,300,SELECT

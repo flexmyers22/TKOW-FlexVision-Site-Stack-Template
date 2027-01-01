@@ -1,0 +1,5 @@
+{
+ "format":"FV declarative calculation convention, proposed","schema_version":"1.0","algorithm":"cumulative_ticket_selection",
+ "eligible_state":"runnable","ticket_type":"positive_integer","total":"sum(eligible_ticket_weights)","draw_min":0,"draw_max":"total-1","selection_condition":"draw < cumulative_endpoint",
+ "branches":["NEXT","SELECT","IDLE"],"dispatch_authorized":false,"classification":"synthetic"
+}

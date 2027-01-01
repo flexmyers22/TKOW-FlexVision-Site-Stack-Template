@@ -1,0 +1,4 @@
+Automated test suite executed against the public-release source.
+5 tests passed: persistence and original bytes; recognition; filename normalization; synthetic lottery; local HTTP authorization, upload, UID page, download, export and chatbot.
+JavaScript syntax check passed.
+Windows visual testing and production deployment not performed.

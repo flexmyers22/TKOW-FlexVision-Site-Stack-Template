@@ -1,0 +1,53 @@
+{
+  "revision": "A",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "c3ebf7ee0bf27ef17afa244f6ec57e4ef845a016a2b8120d458b4fe881619c24"
+    },
+    {
+      "path": "README.md",
+      "sha256": "6775f6220a39fccd8814f6e41da0db6475ebbe299bca21365e6d52a33fc68d16"
+    },
+    {
+      "path": "docs/PRD.md",
+      "sha256": "3f3e43a8837749ebd2601e8fc8556bf9d8e89f91511d9baa57847b0a9c2fbc2a"
+    },
+    {
+      "path": "docs/TICKET_COUNTER.md",
+      "sha256": "fbf3c3e0725ffdad1a399532e6563422c16c041f51721b877ea818a84363b58b"
+    },
+    {
+      "path": "docs/file_contract.json",
+      "sha256": "40313695baedb1d560f96dfbe5f426f0bdabb8b75acbc3611fd316ff8c27b112"
+    },
+    {
+      "path": "docs/test_report.txt",
+      "sha256": "f609951211727cdcdb3ce2c206fe033bf28d89c3d35a8934e8de33b9497a78d9"
+    },
+    {
+      "path": "server.py",
+      "sha256": "94ef4bd39e8b3e04e11fc4d8f30824d9f48d4e72135726ec3852531f91f216c0"
+    },
+    {
+      "path": "start_windows.bat",
+      "sha256": "9250eb997e238abb3b01ef214649f67dfee223ad5c87bd0809d3fdc103b8a5d7"
+    },
+    {
+      "path": "tests/test_store.py",
+      "sha256": "be1540d7c71d68f077d6849845c6448f6b6dd8dec2e74ef78ec8e0b1e289fb3e"
+    },
+    {
+      "path": "web/app.js",
+      "sha256": "5170f5e6d4dec4cf73778b43bb3f2343d2b0ee84b986ed55dbd45ea0f1d216af"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "1ee340e8de62ae8a12755e7ff65f7cbb067d09a2780d71673e7669e93d355a5c"
+    },
+    {
+      "path": "web/style.css",
+      "sha256": "2171175d9d33903c1b2460b159d0b59a10a04432604599f2c737fd2ff77138cb"
+    }
+  ]
+}

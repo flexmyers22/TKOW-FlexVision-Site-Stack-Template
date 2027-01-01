@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "example_only": true,
+  "uid": "00000000-0000-4000-8000-000000000001",
+  "original_name": "picture.jpeg",
+  "image": "picture.jpeg",
+  "source_path_claimed": "C:\\Users\\user\\Documents\\picture.jpeg",
+  "storage_relative": "objects/00000000-0000-4000-8000-000000000001.blob",
+  "sha256": null,
+  "size_bytes": null,
+  "extension": ".jpeg",
+  "declared_mime": "image/jpeg",
+  "detected_mime": null,
+  "classification": "JPEG",
+  "worker_pool": "media",
+  "status": "proposed",
+  "local_page": "/page/00000000-0000-4000-8000-000000000001",
+  "domain_page_url": "https://www.flexvision.pro/page/00000000-0000-4000-8000-000000000001",
+  "domain_route_status": "proposed_not_deployed",
+  "ticket_weight": null,
+  "execution_authorized": false
+}

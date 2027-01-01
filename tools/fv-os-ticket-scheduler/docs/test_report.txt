@@ -1,0 +1,3 @@
+Public-release source validation: 11 Python tests passed, including exhaustive 400-ticket mapping, range boundaries, invalid weights, duplicate IDs, idle, overflow and seeded results.
+C compiled with -std=c11 -Wall -Wextra -Werror and selected C for draw 300.
+Browser JavaScript syntax check passed; live browser/Windows visual tests not performed.
