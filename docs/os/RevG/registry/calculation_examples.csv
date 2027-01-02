@@ -1,0 +1,9 @@
+quantity,formula,value,unit,classification
+RGB frame,1920*1080*3,6220800,bytes,derived from given dimensions
+Decoded rate,6220800*30,186624000,bytes/s,derived
+Frames,30*600,18000,frames,derived
+Raw RGB storage,186624000*600,111974400000,bytes,derived
+Compressed video plus audio,(8000000+128000)*600/8,609600000,bytes,assumed audio bitrate
+Raw audio,48000*2*600,57600000,bytes,assumed mono PCM
+Whole phone allocations,1000000000000//128000000,7812,allocations,"decimal, no overhead"
+Remainder,1000000000000%128000000,64000000,bytes,"decimal, no overhead"

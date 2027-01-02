@@ -1,0 +1,13 @@
+logical_entity_proposed,purpose,candidate_fields,mapping_note,existing_table,status
+project_memberships,Actor-project membership,project_id; actor_id; role,Reuse existing identity/membership,TBD,DISCOVERY_PENDING
+conversations,Scoped threads,conversation_id; project_id; owner_id; created_at_utc,Reuse existing conversations,TBD,DISCOVERY_PENDING
+messages,Exact FV-MESSAGE-1 intake,message_id; conversation_id; project_id; message; role; created_at_utc; schema_version; log_version; atl_reference; validation_status,Map legacy text,TBD,DISCOVERY_PENDING
+evidence_artifacts,Immutable source metadata,artifact_id; project_id; revision; original_filename; storage_ref; bytes; sha256; status,Private originals,TBD,DISCOVERY_PENDING
+model_profiles,Flex-Vision app model profile,profile_id; revision; status; provider_config_ref,No secrets,TBD,DISCOVERY_PENDING
+command_registry,Original command definitions,command_id; revision; instruction; icon_ref,Six original definitions,TBD,DISCOVERY_PENDING
+document_templates,Reviewed template versions,template_id; revision; delimiter; canonical_ref; status,Exact #####,TBD,DISCOVERY_PENDING
+runs,Scoped model/document jobs,run_id; project_id; message_id; profile_id; template_id; status; idempotency_key; timestamps,Stable retry key,TBD,DISCOVERY_PENDING
+run_steps,Actual command outcomes,run_id; step_id; command_id; status; started_at; finished_at,Not checkbox state,TBD,DISCOVERY_PENDING
+run_evidence,Sources used by a run,run_id; artifact_id; revision; sha256; evidence_anchor,Scoped IDs,TBD,DISCOVERY_PENDING
+generated_artifacts,Draft output refs,artifact_id; run_id; format; storage_ref; sha256; review_state,Private download,TBD,DISCOVERY_PENDING
+review_audit_events,Review and audit,event_id; run_id; actor_id; action; timestamp; result_digest,Append-only proposal,TBD,DISCOVERY_PENDING

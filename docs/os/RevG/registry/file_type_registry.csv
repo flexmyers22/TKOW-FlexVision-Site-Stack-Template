@@ -1,0 +1,58 @@
+extension_or_suffix,class,validation,policy
+fv,Project instruction/receipt,inert JSON or text; schema/version required,no execution
+jdm,Project metadata,"JSON metadata, digest and artifact reference",validate schema
+m,MATLAB or other source,text and declared language,review before execute
+zip,Archive,"ZIP CRC, member names, decompression limit",quarantine; never auto-run
+json,Structured data,"UTF-8, JSON schema",validate
+jsonl,Event stream,one JSON object per line,validate each record
+md,Markdown,"UTF-8, format-safe rendering",untrusted text
+txt,Plain text,UTF-8,untrusted text
+csv,Tabular export,"encoding, delimiter, formula-safe",not authoritative database
+tsv,Tabular export,tab delimiter and escaping,formula-safe
+xlsx,Workbook,"OOXML, formulas and external links",no macros; inspect
+xlsm,Macro workbook,OOXML macro content,quarantine; no macro execution
+pdf,Document,PDF signature and parser,isolated viewer
+docx,Document,OOXML and relationships,inspect active content
+pptx,Slides,OOXML and media,inspect active content
+jpeg,Image,"JPEG decoder, EXIF",original immutable
+jpg,Image,JPEG decoder,original immutable
+jpeg.00001,Numbered capture,inner suffix and sequence string; actual decoder,never assume content
+png,Image,PNG decoder,preserve alpha/bit depth
+heic,Image,HEIF container and codec,compatible decoder required
+raw,Sensor image,camera format/bit-depth,specific decoder
+dng,Raw image,metadata and raw parser,preserve original
+tiff,Image/scan,TIFF decoder/pages,bounded parsing
+bmp,Image,bitmap header and size,bounded parsing
+webp,Image,WebP decoder,bounded parsing
+svg,Vector,XML and external/script links,sanitize preview
+mp4,Video container,"tracks, duration, codec/frame timestamps",bounded parser
+mov,Video container,"tracks, codec and metadata",bounded parser
+webm,Video container,tracks and timestamps,bounded parser
+wav,Audio container,"PCM/other codec, rate, channels",bounded parser
+wave,Audio container,RIFF/WAVE actual signature,bounded parser
+flac,Audio,FLAC metadata,bounded parser
+mp3,Audio,codec and duration,bounded parser
+stl,Mesh,"triangles, declared units",review geometry
+glb,Binary glTF,"container, assets, transforms",sandboxed preview
+gltf,Scene,JSON and resource references,scope dependencies
+blend,Authoring scene,"Blender version, assets",disable untrusted scripts
+obj,Mesh,vertices and material dependencies,review units
+step,CAD exchange,geometry revision and units,engineering review
+dxf,CAD drawing,geometry and units,engineering review
+usd,Scene,layer and resource references,review dependencies
+usdz,Scene container,inspect package and references,sandboxed preview
+html,Web document,HTML and active script,isolate
+css,Style,source and imports,review
+js,Source,JavaScript,review before execution
+ts,Source,TypeScript,review before execution
+tsx,Source,TypeScript UI,review before execution
+py,Source,Python,review before execution
+c,Source,C source,review/build separately
+cpp,Source,C++ source,review/build separately
+ino,Firmware source,board and toolchain,no automatic flash
+bin,Binary,unknown executable or binary data,"quarantine, identify"
+hex,Firmware image,record format and target,no automatic flash
+sql,Database script,read-only or mutation classification,owner-reviewed staged execution
+yaml,Configuration,safe parser without code,validate
+log,Log,"text, redact secrets",scope access
+parquet,Columnar,schema and decoder,bounded analysis

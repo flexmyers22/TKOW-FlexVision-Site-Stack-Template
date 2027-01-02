@@ -1,0 +1,12 @@
+id,workload,default_queue,effect,required_evidence,status
+WL01,Read evidence,Q2,read_only,authorized artifact/revision,Proposed
+WL02,Capture index,Q2,bounded local simulation,metadata/digest/sequence,Demo
+WL03,Generate document,Q1,draft,template and sources,Proposed
+WL04,Model analysis,Q2,scoped external provider proposed,provider ID/evidence,Pending
+WL05,Media encode,Q0,reviewed compute,input and output hashes,Proposed
+WL06,3D scene export,Q0,simulation,scene revision/coordinates,Proposed
+WL07,Virtual character,Q1,simulation_only,movement JSON,Demo
+WL08,Virtual switch to valve and pressure,Q2,simulation_only,observed switch and pressure unknown,Demo
+WL09,Virtual TV/HVAC indicator,Q2,simulation_only,event and display duration,Demo
+WL10,Password change audit,Q2,audit only / actual provider TBD,UID and provider outcome; no secret,Proposed
+WL11,Physical telemetry,Q2,read_only proposed,authorized timestamped measurement,Proposed

@@ -1,0 +1,13 @@
+id,requirement,test,status
+R01,Website/auth preservation,staging sign-in/navigation,Pending
+R02,Flex-Vision provider profile,actual provider mapping and call,Pending
+R03,Original icon registry,byte and label preservation; backend enforcement,Assets copied; integration pending
+R04,Exact message,Unicode and scoped persistence,Pending
+R05,File evidence,cross-project and decoder tests,Metadata demo only
+R06,Templates,format exports and review,Prior packages; integration pending
+R07,Queue scheduling,"accounting, priority, invalid job",Passed local
+R08,Virtual movement,synthetic grid output,Generated; not interactive playback
+R09,Switch event,duplicate and physical request deny,Passed local
+R10,Password lifecycle,actual provider recovery and session tests,Proposed
+R11,Supabase,actual inventory and RLS tests,Pending
+R12,Release,"review, build, staging, commit/deploy receipt",Pending

@@ -1,0 +1,1 @@
+{"schema":"FV-MESSAGE-1","project_id":"SYNTHETIC-PROJECT","conversation_id":"DEMO-CONV-1","message_id":"DEMO-MSG-1","message":"Create a research report.\n#####\nInclude evidence and unknowns.","profile":"Flex-Vision","commands":["read","record","used"],"evidence_refs":[],"execution_mode":"draft_only","physical_authority":false}

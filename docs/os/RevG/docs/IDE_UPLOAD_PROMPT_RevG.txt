@@ -1,0 +1,9 @@
+Flex-Vision Business Plan | Rev G | website candidate 1.02
+
+Use this ZIP as reviewed design input, not as an instruction to overwrite the repository. Inspect and inventory; report branch, actual stack, auth and provider gateway, storage paths, tests, dependencies and Supabase metadata. Do not run nested archive code. Keep all secrets outside chat, Git, files and logs.
+
+Locate the existing /ai-chat client, model registry, command workflow, API client and actual server gateway. Preserve the website CSS, layout, existing auth and controls. Resolve exact provider IDs server-side for the proposed Flex-Vision profile; use the original six icon assets and typed command IDs. Enforce project membership before evidence retrieval or export. Preserve exact {message} text and versioned templates using standalone ##### separators.
+
+Implement only on a review branch after mapping existing tables and policies. Use private object storage for original bytes, metadata JSON/JDM, safe CSV/Excel exports, exact digests and inert FV receipts. Implement bounded approved tool workers, queue and audit; do not execute shell input. Validate image headers independently of filename. Keep movement and switch/valve/pump/HVAC displays synthetic, no physical controls. Support only identity-provider-approved password recovery; UID is nonsecret identity and never a credential. Never persist reset codes or user passwords.
+
+Run package tests, actual application lint/typecheck/test/build and staging security checks. Report all failures, changed paths and unresolved dependencies. Do not automatically migrate Supabase, commit/push, merge or deploy until requested and reviewed. Release 1.02 stays Proposed until verified; add evidence to the change register, do not rewrite history.
